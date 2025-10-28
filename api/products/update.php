@@ -1,37 +1,60 @@
 <?php
 require __DIR__ . '/../db.php';
-
-$input = json_decode(file_get_contents('php://input'), true) ?: [];
-$id = (int)($input['id'] ?? 0);
-if ($id <= 0) json_out(400, ['ok'=>false, 'message'=>'Invalid id']);
-
-$name = trim($input['name'] ?? '');
-$sku  = trim($input['sku'] ?? '');
-$price = $input['price'] ?? null;
-$date_added = trim($input['date_added'] ?? '');
-$categories = trim($input['categories'] ?? '');
-$desc = trim($input['description'] ?? '');
-$specs = trim($input['specs'] ?? '');
-$image = trim($input['image'] ?? ''); // optional; keep old if empty
-
-if ($name === '' || $sku === '' || $categories === '' || !is_numeric($price)) {
-  json_out(400, ['ok'=>false, 'message'=>'Missing required fields']);
-}
+header('Content-Type: application/json; charset=utf-8');
 
 try {
-  $sql = "UPDATE products
-          SET name=:name, sku=:sku, price=:price,
-              date_added=NULLIF(:date_added,''), categories=:categories,
-              short_description=:desc, specs=:specs,
-              image_path = CASE WHEN :image='' THEN image_path ELSE :image END
-          WHERE id=:id";
-  $st = db()->prepare($sql);
-  $st->execute([
-    ':name'=>$name, ':sku'=>$sku, ':price'=>$price,
-    ':date_added'=>$date_added, ':categories'=>$categories,
-    ':desc'=>$desc, ':specs'=>$specs, ':image'=>$image, ':id'=>$id
-  ]);
-  json_out(200, ['ok'=>true]);
+    $raw = file_get_contents('php://input');
+    $data = json_decode($raw, true);
+    if (!is_array($data)) throw new Exception('Invalid JSON');
+
+    $id = isset($data['id']) ? (int)$data['id'] : 0;
+    if ($id <= 0) throw new Exception('Missing id');
+
+    // Normalize description field(s)
+    $desc = $data['short_description'] ?? $data['short_desc'] ?? $data['description'] ?? null;
+
+    $pdo = db();
+
+    // Build an update list dynamically but always include short_description for compatibility
+    $fields = [
+      'name' => $data['name'] ?? null,
+      'sku' => $data['sku'] ?? null,
+      'price' => isset($data['price']) ? (is_numeric($data['price']) ? $data['price'] : 0) : null,
+      'date_added' => $data['date_added'] ?? null,
+      'categories' => $data['categories'] ?? null,
+      'short_description' => $desc,
+      'short_desc' => $desc,
+      'specs' => $data['specs'] ?? null,
+      'image_url' => $data['image_url'] ?? ($data['image'] ?? null),
+      'image_path' => $data['image_path'] ?? ($data['image'] ?? null),
+      'status' => $data['status'] ?? null,
+      'archived' => isset($data['archived']) ? (int)$data['archived'] : null
+    ];
+
+    $sets = [];
+    $params = [];
+    foreach ($fields as $k => $v) {
+      if ($v !== null) {
+        $sets[] = "`$k` = :$k";
+        $params[":$k"] = $v;
+      }
+    }
+    if (empty($sets)) throw new Exception('Nothing to update');
+
+    $params[':id'] = $id;
+    $sql = "UPDATE products SET " . implode(', ', $sets) . ", updated_at = NOW() WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    // return the updated row
+    $stmt = $pdo->prepare("SELECT id, name, sku, price, date_added, categories,
+                                  COALESCE(short_description, short_desc, '') AS short_description,
+                                  specs, COALESCE(image_url, image_path, '') AS image, status, archived, created_at, updated_at
+                           FROM products WHERE id = ? LIMIT 1");
+    $stmt->execute([$id]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    json_out(200, ['ok' => true, 'item' => $row]);
 } catch (Throwable $e) {
-  json_out(400, ['ok'=>false, 'message'=>$e->getMessage()]);
+    json_out(400, ['ok' => false, 'message' => $e->getMessage()]);
 }
