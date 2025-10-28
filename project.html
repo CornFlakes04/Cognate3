@@ -376,7 +376,7 @@
     })();
   </script>
 
-  <!-- Products loader (SQL) -->
+  <!-- Products loader (SQL) — updated: client-side filter for archived -->
   <script>
     (function () {
       const $ = (s, r = document) => r.querySelector(s);
@@ -411,54 +411,64 @@
         return 'img/product-1.png';
       }
 
+      function pickImage(p) {
+        if (p.image && p.image.toString().trim()) return p.image.toString().trim();
+        if (p.image_url && p.image_url.toString().trim()) return p.image_url.toString().trim();
+        if (p.image_path && p.image_path.toString().trim()) return p.image_path.toString().trim();
+        return fallbackImage(p);
+      }
+
+      function getDescription(p) {
+        return (p.short_description || p.description || p.short_desc || '').toString();
+      }
+
       function cardHTML(p, idx) {
         const cats = (p.categories || '').split(',').map(s => s.trim()).filter(Boolean);
         const catAttr = cats.join(',');
         const catLabel = cats[0] || '';
-        const img = (p.image && p.image.trim()) ? p.image : fallbackImage(p);
+        const img = pickImage(p);
+        const desc = getDescription(p);
         const delay = (0.1 + (idx % 6) * 0.1).toFixed(1);
 
         return `
-          <div class="col-md-6 col-lg-5th wow fadeIn" data-wow-delay="${delay}s">
-            <div class="team-item product-item position-relative overflow-hidden"
-                data-price="${esc(p.price)}"
-                data-added="${esc(p.date_added || '')}"
-                data-desc="${esc(p.description || '')}"
-                data-sku="${esc(p.sku || '')}"
-                data-cats="${esc(catAttr)}"
-                data-name="${esc(p.name || '')}"
-                data-image="${esc(img)}"
-                data-specs="${esc(p.specs || '')}">
-              <h4 class="visually-hidden">${esc(p.name || '')}</h4>
+        <div class="col-md-6 col-lg-5th wow fadeIn" data-wow-delay="${delay}s">
+          <div class="team-item product-item position-relative overflow-hidden"
+              data-price="${esc(p.price)}"
+              data-added="${esc(p.date_added || '')}"
+              data-desc="${esc(desc)}"
+              data-sku="${esc(p.sku || '')}"
+              data-cats="${esc(catAttr)}"
+              data-name="${esc(p.name || '')}"
+              data-image="${esc(img)}"
+              data-specs="${esc(p.specs || '')}">
+            <h4 class="visually-hidden">${esc(p.name || '')}</h4>
 
-              <img class="img-fluid w-100" src="${esc(img)}" alt="${esc(p.name || '')}" role="button"
-                  tabindex="0" aria-label="View details: ${esc(p.name || '')}" data-bs-toggle="modal"
-                  data-bs-target="#productModal">
+            <img class="img-fluid w-100" src="${esc(img)}" alt="${esc(p.name || '')}" role="button"
+                tabindex="0" aria-label="View details: ${esc(p.name || '')}" data-bs-toggle="modal"
+                data-bs-target="#productModal">
 
-              <!-- Overlay with NAME + category + price -->
-              <div class="team-overlay product-overlay text-center">
-                <div class="h5 text-white mb-1 product-name">${esc(p.name || '')}</div>
-                <small class="text-uppercase d-block mb-1">${esc(catLabel)}</small>
-                <div class="h6 text-light mb-3">${peso(p.price)}</div>
-                <div class="d-flex justify-content-center gap-2">
-                  <button type="button" class="btn btn-outline-light btn-sm btn-details" data-bs-toggle="modal"
-                          data-bs-target="#productModal">Details</button>
-                  <a class="btn btn-primary btn-sm btn-inquire"
-                    href="contact.html"
-                    data-requires-auth="inquiry"
-                    data-intent-href="contact.html">Inquire</a>
-                </div>
-              </div>
-
-              <!-- Always-visible name for touch/mobile (no hover) -->
-              <div class="px-2 py-2 small fw-semibold text-truncate d-lg-none d-block">
-                ${esc(p.name || '')}
+            <!-- Overlay with NAME + category + price -->
+            <div class="team-overlay product-overlay text-center">
+              <div class="h5 text-white mb-1 product-name">${esc(p.name || '')}</div>
+              <small class="text-uppercase d-block mb-1">${esc(catLabel)}</small>
+              <div class="h6 text-light mb-3">${peso(p.price)}</div>
+              <div class="d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-outline-light btn-sm btn-details" data-bs-toggle="modal"
+                        data-bs-target="#productModal">Details</button>
+                <a class="btn btn-primary btn-sm btn-inquire"
+                  href="contact.html"
+                  data-requires-auth="inquiry"
+                  data-intent-href="contact.html">Inquire</a>
               </div>
             </div>
-          </div>`;
+
+            <!-- Always-visible name for touch/mobile (no hover) -->
+            <div class="px-2 py-2 small fw-semibold text-truncate d-lg-none d-block">
+              ${esc(p.name || '')}
+            </div>
+          </div>
+        </div>`;
       }
-
-
 
       function render(items) {
         if (!grid) return;
@@ -488,7 +498,6 @@
           if (modalPrice) modalPrice.textContent = peso(price);
           if (modalDesc) modalDesc.textContent = desc;
 
-          // SPECS (chips). Hide section if none.
           const specs = specsStr.split(',').map(s => s.trim()).filter(Boolean);
           if (modalSpecs && modalSpecsWrap) {
             if (!specs.length) {
@@ -531,7 +540,12 @@
           const res = await fetch(LIST_URL, { method: 'GET' });
           if (!res.ok) throw new Error('Failed to load products');
           const json = await res.json();
-          const items = Array.isArray(json.items) ? json.items : [];
+          const itemsRaw = Array.isArray(json.items) ? json.items : [];
+
+          // CLIENT-SIDE FILTER: only include items where status === 'active'
+          // Make robust: lowercase comparison and coerce missing status to 'active' if you prefer server default.
+          const items = itemsRaw.filter(p => String((p.status || 'active')).toLowerCase() === 'active');
+
           render(items);
           attachModalHandlers();
           applyFilters();
