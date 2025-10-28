@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 22, 2025 at 10:25 PM
+-- Generation Time: Oct 28, 2025 at 06:40 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -31,27 +31,28 @@ CREATE TABLE `products` (
   `id` int(10) UNSIGNED NOT NULL,
   `name` varchar(150) NOT NULL,
   `sku` varchar(64) NOT NULL,
-  `price` decimal(10,2) NOT NULL,
+  `price` decimal(10,2) NOT NULL DEFAULT 0.00,
   `date_added` datetime NOT NULL DEFAULT current_timestamp(),
-  `categories` set('Data','Bionic','Listen','Vision','Control','Sensors') NOT NULL,
+  `categories` set('Data','Bionic','Listen','Vision','Control','Sensors') DEFAULT NULL,
   `short_desc` text DEFAULT NULL,
-  `short_description` text NOT NULL,
+  `short_description` text DEFAULT NULL,
   `specs` text DEFAULT NULL,
   `image_url` varchar(255) DEFAULT NULL,
   `image_path` varchar(255) DEFAULT NULL,
   `archived` tinyint(1) NOT NULL DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `status` enum('active','archived') NOT NULL DEFAULT 'active',
+  `archived_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `sku`, `price`, `date_added`, `categories`, `short_desc`, `short_description`, `specs`, `image_url`, `image_path`, `archived`, `created_at`, `updated_at`) VALUES
-(7, 'IoT-Enabled Bionic Prosthetic Hand', 'IoTBPH', 999.00, '2025-10-16 00:00:00', 'Data,Bionic', NULL, 'Research-grade prosthetic/robotic hand with multi-channel sEMG and closed-loop haptics. Prototype gestures and control strategies rapidly; access low-level streams for custom ML, with ROS 2 drivers and logging tools for reproducible experiments.', '12 DOF, 8-ch sEMG, Haptics, ROS2', NULL, '/Cognate3/uploads/20251022_205029_6df56f7f.png', 0, '2025-10-16 12:50:36', '2025-10-22 19:21:37'),
-(10, 'qweqwe', 'qweqwe', 123123.00, '2025-10-23 00:00:00', 'Bionic,Control', NULL, 'qweqwe', '', NULL, '/Cognate3/uploads/20251022_221516_c2f9b245.png', 0, '2025-10-22 20:15:16', '2025-10-22 20:15:16'),
-(11, 'asdasd', 'asdasd', 99999999.99, '2025-10-23 00:00:00', 'Bionic', NULL, 'asdasd', '', NULL, '/Cognate3/uploads/20251022_222537_b34888ec.png', 0, '2025-10-22 20:25:37', '2025-10-22 20:25:37');
+INSERT INTO `products` (`id`, `name`, `sku`, `price`, `date_added`, `categories`, `short_desc`, `short_description`, `specs`, `image_url`, `image_path`, `archived`, `created_at`, `updated_at`, `status`, `archived_at`) VALUES
+(7, 'IoT-Enabled Bionic Prosthetic Hand', 'IoTBPH', 999.00, '2025-10-16 00:00:00', 'Data,Bionic', 'Research-grade prosthetic/robotic hand with multi-channel sEMG and closed-loop haptics. Prototype gestures and control strategies rapidly; access low-level streams for custom ML, with ROS 2 drivers and logging tools for reproducible experiments.', 'Research-grade prosthetic/robotic hand with multi-channel sEMG and closed-loop haptics. Prototype gestures and control strategies rapidly; access low-level streams for custom ML, with ROS 2 drivers and logging tools for reproducible experiments.', '12 DOF, 8-ch sEMG, Haptics, ROS2', '/Cognate3/uploads/20251022_205029_6df56f7f.png', '/Cognate3/uploads/20251022_205029_6df56f7f.png', 1, '2025-10-16 12:50:36', '2025-10-28 05:30:30', 'active', NULL),
+(23, 'qwe', '123', 123.00, '2025-10-28 00:00:00', 'Bionic,Control', 'qweqwe', 'qweqwe', 'qweqwe', '/Cognate3/uploads/20251028_053919_e1db88bf.png', '/Cognate3/uploads/20251028_053919_e1db88bf.png', 1, '2025-10-28 04:21:03', '2025-10-28 05:37:12', 'archived', NULL);
 
 -- --------------------------------------------------------
 
@@ -78,10 +79,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `name`, `email`, `role`, `status`, `password`, `last_login`, `archived`, `updated_at`, `created_at`) VALUES
-(11, 'third', 'third Rodrigazo', 'third@email.com', 'editor', 'active', '$2y$10$PZ822OE5QCJwd4FCsR2eaOumIS6C.slAtZ16cXalrOdwD/vPAp.Ni', '2025-10-23 03:48:16', 0, '2025-10-22 20:22:56', '2025-10-22 18:33:35'),
-(12, 'admin', 'System Administrator', 'admin@nexora.local', 'admin', 'active', '$2a$12$NhZtlfIV7BqRhJiOCr9vEu2inA.Gov5Y9YP.ZliSnoxBTfVHpuWfa', '2025-10-23 04:25:22', 0, '2025-10-22 20:25:22', '2025-10-22 18:33:35'),
-(13, 'test', 'test', 'test@email.com', 'user', 'disabled', '$2y$10$4KqLwr86CfrOf47fvaG1yuWhI4d9Insr20QCIObbbxB2iPbA1fZEq', '2025-10-23 03:48:24', 0, '2025-10-22 20:22:49', '2025-10-22 19:33:41'),
-(14, 'qweqwe', 'qwe', 'qwe@qwe.com', 'user', 'active', '$2y$10$kaoegRgUwlFFSNkweAl1sOSQvOG17I5ElXgf6SzFXAC7QVuNbNvSG', '2025-10-23 04:04:34', 0, '2025-10-22 20:04:34', '2025-10-22 20:04:19');
+(12, 'admin', 'System Administrator', 'admin@nexora.local', 'admin', 'active', '$2a$12$NhZtlfIV7BqRhJiOCr9vEu2inA.Gov5Y9YP.ZliSnoxBTfVHpuWfa', '2025-10-28 13:37:06', 0, '2025-10-28 05:37:06', '2025-10-22 18:33:35'),
+(18, 'qwe', 'qwe', 'qwe@email.com', 'editor', 'active', '$2y$10$1MDRlGNmQ8ZZVjc2QU.bTO.almCROF12E76vn36ikg25ydpIj5FxK', '2025-10-28 13:36:24', 1, '2025-10-28 05:36:34', '2025-10-28 04:52:55'),
+(19, 'test', 'test', 'test@test.test', 'user', 'active', '$2y$10$8Y80kBfI/NlMdm/Y2xBg0.b7Hc5pmwhU3Bx9gW6AtlSwivjqDz3kW', '2025-10-28 13:35:59', 1, '2025-10-28 05:36:36', '2025-10-28 05:35:54');
 
 --
 -- Indexes for dumped tables
@@ -111,13 +111,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
