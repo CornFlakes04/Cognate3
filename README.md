@@ -40,7 +40,5 @@ cd Cognate3
 - **Fernand Emil Saul** - Documentation & Testing 
 - **Alejandra Maraasin** - Documentation & Testing 
 
-
-*Last updated: October 17 2025*  
 *Developed with ❤️ by the Cognate3 Team for educational use.*
 
