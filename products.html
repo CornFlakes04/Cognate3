@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <title>Nexora Tech — Admin · Products</title>
@@ -22,21 +23,68 @@
   <link href="css/style.css" rel="stylesheet" />
 
   <style>
-    .admin-hero { min-height: 36vh; }
-    .drag-area { border: 2px dashed #cbd5e1; border-radius: .75rem; padding: 1.25rem; text-align: center; cursor: pointer; background: #fafafa; transition: .15s ease-in-out; }
-    .drag-area.dragover { background: #eef6ff; border-color: #60a5fa; }
-    .drag-area i { font-size: 1.6rem; display: block; margin-bottom: .25rem; }
-    .thumb { max-width: 100%; height: auto; border-radius: .5rem; border: 1px solid #e5e7eb; }
-    .search-input { min-width: 260px; }
-    .chip { display: inline-block; padding: .15rem .5rem; border-radius: 999px; border: 1px solid #dee2e6; font-size: .75rem; margin-right: .25rem; }
-    .table td, .table th { vertical-align: middle; }
-    tr[data-status="archived"] td { opacity: 0.65; }
+    .admin-hero {
+      min-height: 36vh;
+    }
+
+    .drag-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: .75rem;
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      background: #fafafa;
+      transition: .15s ease-in-out;
+    }
+
+    .drag-area.dragover {
+      background: #eef6ff;
+      border-color: #60a5fa;
+    }
+
+    .drag-area i {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .thumb {
+      max-width: 100%;
+      height: auto;
+      border-radius: .5rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .search-input {
+      min-width: 260px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: .15rem .5rem;
+      border-radius: 999px;
+      border: 1px solid #dee2e6;
+      font-size: .75rem;
+      margin-right: .25rem;
+    }
+
+    .table td,
+    .table th {
+      vertical-align: middle;
+    }
+
+    tr[data-status="archived"] td {
+      opacity: 0.65;
+    }
   </style>
 </head>
+
 <body>
   <!-- Spinner -->
-  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-    <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status"><span class="sr-only">Loading...</span></div>
+  <div id="spinner"
+    class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status"><span
+        class="sr-only">Loading...</span></div>
   </div>
 
   <!-- Navbar -->
@@ -47,7 +95,8 @@
           <h1 class="mb-0">Nexora Tech <span class="text-primary">Admin</span></h1>
           <span class="navbar-text ms-3 d-none d-lg-inline">Dashboard</span>
         </span>
-        <button class="navbar-toggler ms-auto me-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+        <button class="navbar-toggler ms-auto me-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
           <div class="navbar-nav ms-auto align-items-lg-center">
             <a id="logoutLink" href="#" class="btn btn-outline-danger ms-lg-3">Logout</a>
@@ -66,12 +115,14 @@
   <div class="container my-5">
     <ul class="nav nav-pills mb-4" id="adminTabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="tab-products-btn" data-bs-toggle="tab" data-bs-target="#tab-products" type="button" role="tab" aria-controls="tab-products" aria-selected="true">
+        <button class="nav-link active" id="tab-products-btn" data-bs-toggle="tab" data-bs-target="#tab-products"
+          type="button" role="tab" aria-controls="tab-products" aria-selected="true">
           <i class="bi bi-box-seam me-1"></i> Products
         </button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-users-btn" data-bs-toggle="tab" data-bs-target="#tab-users" type="button" role="tab" aria-controls="tab-users" aria-selected="false">
+        <button class="nav-link" id="tab-users-btn" data-bs-toggle="tab" data-bs-target="#tab-users" type="button"
+          role="tab" aria-controls="tab-users" aria-selected="false">
           <i class="bi bi-people me-1"></i> Users
         </button>
       </li>
@@ -111,23 +162,31 @@
                   <div class="col-12">
                     <label class="form-label required">Categories</label>
                     <div class="d-flex flex-wrap gap-2">
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Data" id="cData"><label class="form-check-label" for="cData">Data</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Bionic" id="cBionic"><label class="form-check-label" for="cBionic">Bionic</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Listen" id="cListen"><label class="form-check-label" for="cListen">Listen</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Vision" id="cVision"><label class="form-check-label" for="cVision">Vision</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Control" id="cControl"><label class="form-check-label" for="cControl">Control</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Sensors" id="cSensors"><label class="form-check-label" for="cSensors">Sensors</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Data"
+                          id="cData"><label class="form-check-label" for="cData">Data</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Bionic"
+                          id="cBionic"><label class="form-check-label" for="cBionic">Bionic</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Listen"
+                          id="cListen"><label class="form-check-label" for="cListen">Listen</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Vision"
+                          id="cVision"><label class="form-check-label" for="cVision">Vision</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Control"
+                          id="cControl"><label class="form-check-label" for="cControl">Control</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="Sensors"
+                          id="cSensors"><label class="form-check-label" for="cSensors">Sensors</label></div>
                     </div>
                   </div>
 
                   <div class="col-12">
                     <label class="form-label required">Short Description</label>
-                    <textarea id="adminDesc" class="form-control" rows="4" required placeholder="What makes this product compelling…"></textarea>
+                    <textarea id="adminDesc" class="form-control" rows="4" required
+                      placeholder="What makes this product compelling…"></textarea>
                   </div>
 
                   <div class="col-12">
                     <label class="form-label">Specs (optional)</label>
-                    <input id="adminSpecs" class="form-control" placeholder="Comma-separated (e.g., 12 DOF, 8-ch sEMG, Haptics)" />
+                    <input id="adminSpecs" class="form-control"
+                      placeholder="Comma-separated (e.g., 12 DOF, 8-ch sEMG, Haptics)" />
                   </div>
 
                   <div class="col-md-6">
@@ -172,13 +231,15 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
                   <h4 class="section-title mb-0">Products</h4>
                   <div class="d-flex align-items-center gap-2">
-                    <input id="adminQ" class="form-control form-control-sm search-input" placeholder="Search name, SKU, category…" />
+                    <input id="adminQ" class="form-control form-control-sm search-input"
+                      placeholder="Search name, SKU, category…" />
                     <select id="adminFilter" class="form-select form-select-sm" style="width:130px">
                       <option value="all">All</option>
                       <option value="active" selected>Active</option>
                       <option value="archived">Archived</option>
                     </select>
-                    <button id="adminBtnExport" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Export JSON</button>
+                    <button id="adminBtnExport" class="btn btn-outline-secondary btn-sm"><i
+                        class="bi bi-download me-1"></i>Export JSON</button>
                   </div>
                 </div>
 
@@ -197,7 +258,9 @@
                       </tr>
                     </thead>
                     <tbody id="adminRows">
-                      <tr><td colspan="8" class="text-center text-muted">Loading…</td></tr>
+                      <tr>
+                        <td colspan="8" class="text-center text-muted">Loading…</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -253,7 +316,8 @@
                   </div>
 
                   <div class="col-12">
-                    <label class="form-label">Password <small class="text-muted">(leave blank to keep current)</small></label>
+                    <label class="form-label">Password <small class="text-muted">(leave blank to keep
+                        current)</small></label>
                     <input type="password" id="uPass" class="form-control" />
                   </div>
 
@@ -279,8 +343,10 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
                   <h4 class="section-title mb-0">Users</h4>
                   <div class="d-flex align-items-center gap-2">
-                    <input id="uQ" class="form-control form-control-sm search-input" placeholder="Search name, username, email…" />
-                    <button id="uBtnExport" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Export JSON</button>
+                    <input id="uQ" class="form-control form-control-sm search-input"
+                      placeholder="Search name, username, email…" />
+                    <button id="uBtnExport" class="btn btn-outline-secondary btn-sm"><i
+                        class="bi bi-download me-1"></i>Export JSON</button>
                   </div>
                 </div>
 
@@ -298,7 +364,9 @@
                       </tr>
                     </thead>
                     <tbody id="uRows">
-                      <tr><td colspan="7" class="text-center text-muted">Loading…</td></tr>
+                      <tr>
+                        <td colspan="7" class="text-center text-muted">Loading…</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -326,8 +394,10 @@
           <p><i class="fa fa-phone-alt me-3"></i>+63 912 345 6789</p>
           <p><i class="fa fa-envelope me-3"></i>nexora@tech.com</p>
           <div class="d-flex justify-content-center justify-content-lg-start pt-2">
-            <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-            <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://www.instagram.com/sample"><i class="fab fa-instagram"></i></a>
+            <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://www.facebook.com/"><i
+                class="fab fa-facebook-f"></i></a>
+            <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://www.instagram.com/sample"><i
+                class="fab fa-instagram"></i></a>
           </div>
         </div>
       </div>
@@ -348,252 +418,316 @@
 
   <!-- App JS -->
   <script>
-  (function () {
-    const $ = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-    // base detection
-    function detectBase() {
-      const m = location.pathname.match(/\/Cognate3\/?/i);
-      if (m) return m[0].replace(/\/?$/, '/');
-      const parts = location.pathname.split('/').filter(Boolean);
-      return parts.length ? '/' + parts[0] + '/' : '/';
-    }
-    const base = detectBase();
+      // base detection
+      function detectBase() {
+        const m = location.pathname.match(/\/Cognate3\/?/i);
+        if (m) return m[0].replace(/\/?$/, '/');
+        const parts = location.pathname.split('/').filter(Boolean);
+        return parts.length ? '/' + parts[0] + '/' : '/';
+      }
+      const base = detectBase();
 
-    const endpoints = {
-      health: base + 'api/health.php',
-      upload: base + 'api/upload.php',
-      list: base + 'api/products/list.php',
-      create: base + 'api/products/create.php',
-      update: base + 'api/products/update.php',
-      remove: base + 'api/products/delete.php',
-      usersList: base + 'api/users/list.php',
-      usersCreate: base + 'api/users/create.php',
-      usersUpdate: base + 'api/users/update.php',
-      usersDelete: base + 'api/users/delete.php'
-    };
+      const endpoints = {
+        health: base + 'api/health.php',
+        upload: base + 'api/upload.php',
+        list: base + 'api/products/list.php',
+        create: base + 'api/products/create.php',
+        update: base + 'api/products/update.php',
+        remove: base + 'api/products/delete.php',
+        usersList: base + 'api/users/list.php',
+        usersCreate: base + 'api/users/create.php',
+        usersUpdate: base + 'api/users/update.php',
+        usersDelete: base + 'api/users/delete.php'
+      };
 
-    // DOM refs
-    const spinner = $('#spinner');
-    const modeEl = $('#adminStorageMode');
-    const alertEl = $('#adminAlert');
-    const rowsEl = $('#adminRows');
-    const qEl = $('#adminQ');
-    const exportBtn = $('#adminBtnExport');
-    const filterEl = $('#adminFilter');
+      // DOM refs
+      const spinner = $('#spinner');
+      const modeEl = $('#adminStorageMode');
+      const alertEl = $('#adminAlert');
+      const rowsEl = $('#adminRows');
+      const qEl = $('#adminQ');
+      const exportBtn = $('#adminBtnExport');
+      const filterEl = $('#adminFilter');
 
-    // product form refs
-    const f = {
-      form: $('#adminProductForm'),
-      id: $('#adminProdId'),
-      name: $('#adminName'),
-      sku: $('#adminSku'),
-      price: $('#adminPrice'),
-      added: $('#adminAdded'),
-      desc: $('#adminDesc'),
-      specs: $('#adminSpecs'),
-      drag: $('#adminDragArea'),
-      file: $('#adminImage'),
-      preview: $('#adminPreview'),
-      cData: $('#cData'), cBionic: $('#cBionic'), cListen: $('#cListen'),
-      cVision: $('#cVision'), cControl: $('#cControl'), cSensors: $('#cSensors'),
-      status: $('#adminStatus'),
-      resetBtn: $('#adminBtnReset')
-    };
+      // product form refs
+      const f = {
+        form: $('#adminProductForm'),
+        id: $('#adminProdId'),
+        name: $('#adminName'),
+        sku: $('#adminSku'),
+        price: $('#adminPrice'),
+        added: $('#adminAdded'),
+        desc: $('#adminDesc'),
+        specs: $('#adminSpecs'),
+        drag: $('#adminDragArea'),
+        file: $('#adminImage'),
+        preview: $('#adminPreview'),
+        cData: $('#cData'), cBionic: $('#cBionic'), cListen: $('#cListen'),
+        cVision: $('#cVision'), cControl: $('#cControl'), cSensors: $('#cSensors'),
+        status: $('#adminStatus'),
+        resetBtn: $('#adminBtnReset')
+      };
 
-    // users DOM
-    const u = {
-      form: $('#usersForm'),
-      id: $('#uId'),
-      full: $('#uFull'),
-      user: $('#uUser'),
-      email: $('#uEmail'),
-      role: $('#uRole'),
-      pass: $('#uPass'),
-      status: $('#uStatus'),
-      reset: $('#uBtnReset'),
-      rows: $('#uRows'),
-      q: $('#uQ'),
-      export: $('#uBtnExport'),
-      storageMode: $('#uStorageMode'),
-      alert: $('#uAlert')
-    };
+      // users DOM
+      const u = {
+        form: $('#usersForm'),
+        id: $('#uId'),
+        full: $('#uFull'),
+        user: $('#uUser'),
+        email: $('#uEmail'),
+        role: $('#uRole'),
+        pass: $('#uPass'),
+        status: $('#uStatus'),
+        reset: $('#uBtnReset'),
+        rows: $('#uRows'),
+        q: $('#uQ'),
+        export: $('#uBtnExport'),
+        storageMode: $('#uStorageMode'),
+        alert: $('#uAlert')
+      };
 
-    // state
-    let apiUp = false;
-    let products = [];
-    let pendingFile = null;            // File selected by user for upload
-    let pendingImagePath = '';        // Path/URL of existing image (from server) or returned upload path
+      // state
+      let apiUp = false;
+      let products = [];
+      let pendingFile = null;            // File selected by user for upload
+      let pendingImagePath = '';        // Path/URL of existing image (from server) or returned upload path
 
-    // users state
-    let users = [];
+      // users state
+      let users = [];
 
-    // helpers
-    function setSpinner(on) { if (!spinner) return; spinner.classList[on ? 'add' : 'remove']('show'); }
-    function setMode() {
-      if (modeEl) modeEl.textContent = apiUp ? 'Connected to backend API (SQL).' : 'No backend detected — using browser localStorage (demo)';
-      if (u.storageMode) u.storageMode.textContent = apiUp ? 'Connected to backend API (SQL).' : 'No backend detected — using browser localStorage (demo)';
-    }
-    function flash(type, msg) { if (!alertEl) return; alertEl.className = 'alert alert-' + type; alertEl.textContent = msg; alertEl.classList.remove('d-none'); setTimeout(() => alertEl.classList.add('d-none'), 2500); }
-    const peso = v => '₱' + Number(v || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      // helpers
+      function setSpinner(on) { if (!spinner) return; spinner.classList[on ? 'add' : 'remove']('show'); }
+      function setMode() {
+        if (modeEl) modeEl.textContent = apiUp ? 'Connected to backend API (SQL).' : 'No backend detected — using browser localStorage (demo)';
+        if (u.storageMode) u.storageMode.textContent = apiUp ? 'Connected to backend API (SQL).' : 'No backend detected — using browser localStorage (demo)';
+      }
+      function flash(type, msg) { if (!alertEl) return; alertEl.className = 'alert alert-' + type; alertEl.textContent = msg; alertEl.classList.remove('d-none'); setTimeout(() => alertEl.classList.add('d-none'), 2500); }
+      const peso = v => '₱' + Number(v || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function getCategoriesFromForm() {
-      const cats = [];
-      if (f.cData.checked) cats.push('Data');
-      if (f.cBionic.checked) cats.push('Bionic');
-      if (f.cListen.checked) cats.push('Listen');
-      if (f.cVision.checked) cats.push('Vision');
-      if (f.cControl.checked) cats.push('Control');
-      if (f.cSensors.checked) cats.push('Sensors');
-      return cats.join(',');
-    }
-    function setCategoriesToForm(csv) {
-      const set = new Set((csv || '').split(',').map(s => s.trim()).filter(Boolean));
-      f.cData.checked = set.has('Data');
-      f.cBionic.checked = set.has('Bionic');
-      f.cListen.checked = set.has('Listen');
-      f.cVision.checked = set.has('Vision');
-      f.cControl.checked = set.has('Control');
-      f.cSensors.checked = set.has('Sensors');
-    }
-    function escapeHtml(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+      function getCategoriesFromForm() {
+        const cats = [];
+        if (f.cData.checked) cats.push('Data');
+        if (f.cBionic.checked) cats.push('Bionic');
+        if (f.cListen.checked) cats.push('Listen');
+        if (f.cVision.checked) cats.push('Vision');
+        if (f.cControl.checked) cats.push('Control');
+        if (f.cSensors.checked) cats.push('Sensors');
+        return cats.join(',');
+      }
+      function setCategoriesToForm(csv) {
+        const set = new Set((csv || '').split(',').map(s => s.trim()).filter(Boolean));
+        f.cData.checked = set.has('Data');
+        f.cBionic.checked = set.has('Bionic');
+        f.cListen.checked = set.has('Listen');
+        f.cVision.checked = set.has('Vision');
+        f.cControl.checked = set.has('Control');
+        f.cSensors.checked = set.has('Sensors');
+      }
+      function escapeHtml(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-    // Render helpers
-    function rowHTML(p, i) {
-      const status = (p.status || 'active');
-      const statusBadge = status === 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Archived</span>';
-      return `<tr data-id="${p.id}" data-status="${status}">
-        <td>${i + 1}</td>
-        <td>${escapeHtml(p.name || '')}</td>
-        <td><code>${escapeHtml(p.sku || '')}</code></td>
-        <td>${peso(p.price)}</td>
-        <td>${escapeHtml(p.categories || '')}</td>
-        <td>${escapeHtml((p.date_added || '').slice(0,10))}</td>
-        <td>${statusBadge}</td>
-        <td class="text-end">
-          <button class="btn btn-sm btn-outline-primary me-1" data-act="edit"><i class="bi bi-pencil"></i></button>
-          <button class="btn btn-sm btn-outline-secondary" data-act="del" title="Archive"><i class="bi bi-archive"></i></button>
-        </td>
-      </tr>`;
-    }
-
-    function render(list) {
-      const q = (qEl?.value || '').toLowerCase();
-      const filter = (filterEl?.value || 'active');
-      const filtered = list.filter(p => {
-        const hay = [p.name, p.sku, p.categories, p.short_description, p.description].map(x => (x || '').toLowerCase()).join('|');
-        const matchesQ = hay.includes(q);
+      // Render helpers
+      function rowHTML(p, i) {
         const status = (p.status || 'active');
-        const matchesFilter = filter === 'all' ? true : (status === filter);
-        return matchesQ && matchesFilter;
-      });
-      if (!rowsEl) return;
-      if (!filtered.length) {
-        rowsEl.innerHTML = `<tr><td colspan="8" class="text-center text-muted">No products</td></tr>`;
-        return;
+        const statusBadge = status === 'active'
+          ? '<span class="badge bg-success">Active</span>'
+          : '<span class="badge bg-secondary">Archived</span>';
+
+        // Show Archive button only if status is active
+        const archiveBtn = status === 'active'
+          ? `<button class="btn btn-sm btn-outline-secondary" data-act="del" title="Archive">
+         <i class="bi bi-archive"></i>
+       </button>`
+          : '';
+
+        return `<tr data-id="${p.id}" data-status="${status}">
+      <td>${i + 1}</td>
+      <td>${escapeHtml(p.name || '')}</td>
+      <td><code>${escapeHtml(p.sku || '')}</code></td>
+      <td>${peso(p.price)}</td>
+      <td>${escapeHtml(p.categories || '')}</td>
+      <td>${escapeHtml((p.date_added || '').slice(0, 10))}</td>
+      <td>${statusBadge}</td>
+      <td class="text-end">
+        <button class="btn btn-sm btn-outline-primary me-1" data-act="edit">
+          <i class="bi bi-pencil"></i>
+        </button>
+        ${archiveBtn}
+      </td>
+    </tr>`;
       }
-      rowsEl.innerHTML = filtered.map((p, i) => rowHTML(p, i)).join('');
-    }
 
-    // image preview & drag/drop
-    function setPreviewFromFile(file) {
-      const reader = new FileReader();
-      reader.onload = e => { f.preview.src = e.target.result; f.preview.classList.remove('d-none'); };
-      reader.readAsDataURL(file);
-    }
-    function pickFiles() { f.file.click(); }
-    function acceptFileList(fileList) {
-      const file = fileList && fileList[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) { flash('warning', 'Please select an image file.'); return; }
-      if (file.size > 10 * 1024 * 1024) { flash('warning', 'Image is too large (max 10 MB).'); return; }
-      pendingFile = file;
-      pendingImagePath = '';
-      setPreviewFromFile(file);
-    }
-    if (f.drag) {
-      ['dragenter','dragover'].forEach(evt => f.drag.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); f.drag.classList.add('dragover'); }));
-      ['dragleave','drop'].forEach(evt => f.drag.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); f.drag.classList.remove('dragover'); }));
-      f.drag.addEventListener('click', pickFiles);
-      f.drag.addEventListener('drop', (e) => acceptFileList(e.dataTransfer.files));
-    }
-    f.file?.addEventListener('change', (e) => acceptFileList(e.target.files));
-
-    async function uploadImageIfNeeded() {
-      // If user selected a new file, upload it and return server path.
-      if (pendingFile) {
-        if (!apiUp) {
-          // demo: convert to data URL and use that locally
-          return await new Promise((resolve) => {
-            const r = new FileReader();
-            r.onload = e => resolve(String(e.target.result || ''));
-            r.readAsDataURL(pendingFile);
-          });
+      function render(list) {
+        const q = (qEl?.value || '').toLowerCase();
+        const filter = (filterEl?.value || 'active');
+        const filtered = list.filter(p => {
+          const hay = [p.name, p.sku, p.categories, p.short_description, p.description].map(x => (x || '').toLowerCase()).join('|');
+          const matchesQ = hay.includes(q);
+          const status = (p.status || 'active');
+          const matchesFilter = filter === 'all' ? true : (status === filter);
+          return matchesQ && matchesFilter;
+        });
+        if (!rowsEl) return;
+        if (!filtered.length) {
+          rowsEl.innerHTML = `<tr><td colspan="8" class="text-center text-muted">No products</td></tr>`;
+          return;
         }
-        const fd = new FormData();
-        fd.append('image', pendingFile);
-        const r = await fetch(endpoints.upload, { method: 'POST', body: fd });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.ok !== true || !j.path) throw new Error(j.message || 'Image upload failed');
-        pendingImagePath = j.path;
-        return pendingImagePath;
+        rowsEl.innerHTML = filtered.map((p, i) => rowHTML(p, i)).join('');
       }
-      // No new file chosen — return existing pendingImagePath (which may be set from edit)
-      return pendingImagePath || '';
-    }
 
-    // API detection
-    async function checkApi() {
-      try {
-        const r = await fetch(endpoints.health, { method:'GET', cache:'no-store', credentials:'include' });
-        if (r.ok) { try { const j = await r.json(); apiUp = j && j.ok === true ? true : true; } catch { apiUp = true; } setMode(); return; }
-      } catch {}
-      try {
-        const r2 = await fetch(endpoints.list, { method:'GET', cache:'no-store', credentials:'include' });
-        apiUp = r2.ok || r2.status === 405;
-      } catch { apiUp = false; }
-      setMode();
-    }
+      // image preview & drag/drop
+      function setPreviewFromFile(file) {
+        const reader = new FileReader();
+        reader.onload = e => { f.preview.src = e.target.result; f.preview.classList.remove('d-none'); };
+        reader.readAsDataURL(file);
+      }
+      function pickFiles() { f.file.click(); }
+      function acceptFileList(fileList) {
+        const file = fileList && fileList[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) { flash('warning', 'Please select an image file.'); return; }
+        if (file.size > 10 * 1024 * 1024) { flash('warning', 'Image is too large (max 10 MB).'); return; }
+        pendingFile = file;
+        pendingImagePath = '';
+        setPreviewFromFile(file);
+      }
+      if (f.drag) {
+        ['dragenter', 'dragover'].forEach(evt => f.drag.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); f.drag.classList.add('dragover'); }));
+        ['dragleave', 'drop'].forEach(evt => f.drag.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); f.drag.classList.remove('dragover'); }));
+        f.drag.addEventListener('click', pickFiles);
+        f.drag.addEventListener('drop', (e) => acceptFileList(e.dataTransfer.files));
+      }
+      f.file?.addEventListener('change', (e) => acceptFileList(e.target.files));
 
-    // Load products list
-    async function loadList() {
-      setSpinner(true);
-      try {
-        if (apiUp) {
-          const r = await fetch(endpoints.list, { method:'GET', credentials:'include', cache:'no-store' });
-          const text = await r.text();
-          let j = {};
-          try { j = JSON.parse(text); } catch { j = {}; }
-          if (!r.ok || !j.items) throw new Error('List failed');
-          products = Array.isArray(j.items) ? j.items : [];
-        } else {
-          const raw = localStorage.getItem('nexora_products');
-          products = raw ? JSON.parse(raw) : [];
-        }
-        render(products);
-      } catch (e) {
-        products = [];
-        render(products);
-        flash('danger', 'Failed to load products.');
-      } finally { setSpinner(false); }
-    }
-    function saveLocal() { localStorage.setItem('nexora_products', JSON.stringify(products)); }
-
-    // Create/Update product
-    async function upsertProduct(payload, isEdit) {
-      setSpinner(true);
-      try {
-        const imgPathOrDataUrl = await uploadImageIfNeeded();
-        if (imgPathOrDataUrl) payload.image = imgPathOrDataUrl;        // include image in payload so server keeps it
-
-        payload.status = payload.status || 'active';
-
-        if (apiUp) {
-          const url = isEdit ? endpoints.update : endpoints.create;
-          const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      async function uploadImageIfNeeded() {
+        // If user selected a new file, upload it and return server path.
+        if (pendingFile) {
+          if (!apiUp) {
+            // demo: convert to data URL and use that locally
+            return await new Promise((resolve) => {
+              const r = new FileReader();
+              r.onload = e => resolve(String(e.target.result || ''));
+              r.readAsDataURL(pendingFile);
+            });
+          }
+          const fd = new FormData();
+          fd.append('image', pendingFile);
+          const r = await fetch(endpoints.upload, { method: 'POST', body: fd });
           const j = await r.json().catch(() => ({}));
-          if (!r.ok || j.ok === false) throw new Error(j.message || 'Server error');
+          if (!r.ok || j.ok !== true || !j.path) throw new Error(j.message || 'Image upload failed');
+          pendingImagePath = j.path;
+          return pendingImagePath;
+        }
+        // No new file chosen — return existing pendingImagePath (which may be set from edit)
+        return pendingImagePath || '';
+      }
+
+      // API detection
+      async function checkApi() {
+        try {
+          const r = await fetch(endpoints.health, { method: 'GET', cache: 'no-store', credentials: 'include' });
+          if (r.ok) { try { const j = await r.json(); apiUp = j && j.ok === true ? true : true; } catch { apiUp = true; } setMode(); return; }
+        } catch { }
+        try {
+          const r2 = await fetch(endpoints.list, { method: 'GET', cache: 'no-store', credentials: 'include' });
+          apiUp = r2.ok || r2.status === 405;
+        } catch { apiUp = false; }
+        setMode();
+      }
+
+      // Load products list
+      async function loadList() {
+        setSpinner(true);
+        try {
+          if (apiUp) {
+            const r = await fetch(endpoints.list, { method: 'GET', credentials: 'include', cache: 'no-store' });
+            const text = await r.text();
+            let j = {};
+            try { j = JSON.parse(text); } catch { j = {}; }
+            if (!r.ok || !j.items) throw new Error('List failed');
+            products = Array.isArray(j.items) ? j.items : [];
+          } else {
+            const raw = localStorage.getItem('nexora_products');
+            products = raw ? JSON.parse(raw) : [];
+          }
+          render(products);
+        } catch (e) {
+          products = [];
+          render(products);
+          flash('danger', 'Failed to load products.');
+        } finally { setSpinner(false); }
+      }
+      function saveLocal() { localStorage.setItem('nexora_products', JSON.stringify(products)); }
+
+      // Create/Update product
+      async function upsertProduct(payload, isEdit) {
+        setSpinner(true);
+        try {
+          const imgPathOrDataUrl = await uploadImageIfNeeded();
+          if (imgPathOrDataUrl) payload.image = imgPathOrDataUrl;        // include image in payload so server keeps it
+
+          payload.status = payload.status || 'active';
+
+          if (apiUp) {
+            const url = isEdit ? endpoints.update : endpoints.create;
+            const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || j.ok === false) throw new Error(j.message || 'Server error');
+
+            if (j.item) {
+              const item = j.item;
+              item.id = Number(item.id);
+              item.price = Number(item.price || 0);
+              item.archived = Number(item.archived || 0);
+              item.status = item.status || (item.archived ? 'archived' : 'active');
+              const idx = products.findIndex(p => String(p.id) === String(item.id));
+              if (idx >= 0) products[idx] = item; else products.unshift(item);
+              render(products);
+              flash('success', isEdit ? 'Updated' : 'Created');
+            } else {
+              flash('success', isEdit ? 'Updated' : 'Created (no item returned)');
+              await loadList();
+            }
+          } else {
+            if (isEdit) {
+              const idx = products.findIndex(p => String(p.id) === String(payload.id));
+              if (idx >= 0) products[idx] = { ...products[idx], ...payload };
+            } else {
+              payload.id = Date.now();
+              products.push(payload);
+            }
+            saveLocal();
+            flash('success', isEdit ? 'Updated (demo)' : 'Created (demo)');
+          }
+
+          pendingFile = null; // reset file selection after save
+          pendingImagePath = '';
+          if (f.preview) { f.preview.classList.add('d-none'); f.preview.src = ''; }
+
+          await loadList();
+          if (f.form) f.form.reset();
+          if (f.id) f.id.value = '';
+          setCategoriesToForm('');
+          if (f.status) f.status.value = 'active';
+        } catch (e) {
+          flash('danger', e.message || 'Save failed');
+        } finally { setSpinner(false); }
+      }
+
+      // Archive product (delete endpoint handles soft-delete or returns archived item)
+      async function archiveProduct(id) {
+        setSpinner(true);
+        try {
+          const r = await fetch(endpoints.remove, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.ok === false) throw new Error(j.message || 'Archive failed');
 
           if (j.item) {
             const item = j.item;
@@ -602,169 +736,117 @@
             item.archived = Number(item.archived || 0);
             item.status = item.status || (item.archived ? 'archived' : 'active');
             const idx = products.findIndex(p => String(p.id) === String(item.id));
-            if (idx >= 0) products[idx] = item; else products.unshift(item);
+            if (idx >= 0) products[idx] = { ...products[idx], ...item }; else products.unshift(item);
             render(products);
-            flash('success', isEdit ? 'Updated' : 'Created');
+            flash('success', 'Archived');
           } else {
-            flash('success', isEdit ? 'Updated' : 'Created (no item returned)');
+            flash('success', 'Archived (no item returned)');
             await loadList();
           }
-        } else {
-          if (isEdit) {
-            const idx = products.findIndex(p => String(p.id) === String(payload.id));
-            if (idx >= 0) products[idx] = { ...products[idx], ...payload };
-          } else {
-            payload.id = Date.now();
-            products.push(payload);
-          }
-          saveLocal();
-          flash('success', isEdit ? 'Updated (demo)' : 'Created (demo)');
+        } catch (e) {
+          flash('danger', e.message || 'Archive failed');
+        } finally { setSpinner(false); }
+      }
+
+      // Events
+      window.addEventListener('load', () => spinner?.classList.remove('show'));
+
+      // Submit product form: always include image (existing path) when editing
+      f.form?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const descVal = (f.desc.value || '').trim();
+        const payload = {
+          id: (f.id.value || '').trim() || undefined,
+          name: (f.name.value || '').trim(),
+          sku: (f.sku.value || '').trim(),
+          price: Number(f.price.value || 0),
+          date_added: (f.added.value || '').trim(),
+          categories: getCategoriesFromForm(),
+          description: descVal,
+          short_description: descVal,
+          specs: (f.specs.value || '').trim(),
+          image: '',                 // will be set to upload result or existing pendingImagePath
+          image_url: null,
+          image_path: null,
+          status: (f.status?.value || 'active')
+        };
+
+        // If no new file selected but we have pendingImagePath (set on edit), include it
+        if (!pendingFile && pendingImagePath) {
+          payload.image = pendingImagePath;
         }
 
-        pendingFile = null; // reset file selection after save
-        pendingImagePath = '';
-        if (f.preview) { f.preview.classList.add('d-none'); f.preview.src = ''; }
+        if (!payload.name || !payload.sku || !payload.categories || isNaN(payload.price)) {
+          flash('warning', 'Please fill out required fields.'); return;
+        }
+        upsertProduct(payload, !!payload.id);
+      });
 
-        await loadList();
+      f.resetBtn?.addEventListener('click', () => {
         if (f.form) f.form.reset();
         if (f.id) f.id.value = '';
         setCategoriesToForm('');
+        pendingFile = null; pendingImagePath = '';
+        if (f.preview) { f.preview.classList.add('d-none'); f.preview.src = ''; }
         if (f.status) f.status.value = 'active';
-      } catch (e) {
-        flash('danger', e.message || 'Save failed');
-      } finally { setSpinner(false); }
-    }
+      });
 
-    // Archive product (delete endpoint handles soft-delete or returns archived item)
-    async function archiveProduct(id) {
-      setSpinner(true);
-      try {
-        const r = await fetch(endpoints.remove, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id })
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.ok === false) throw new Error(j.message || 'Archive failed');
+      qEl?.addEventListener('input', () => render(products));
+      filterEl?.addEventListener('change', () => render(products));
 
-        if (j.item) {
-          const item = j.item;
-          item.id = Number(item.id);
-          item.price = Number(item.price || 0);
-          item.archived = Number(item.archived || 0);
-          item.status = item.status || (item.archived ? 'archived' : 'active');
-          const idx = products.findIndex(p => String(p.id) === String(item.id));
-          if (idx >= 0) products[idx] = { ...products[idx], ...item }; else products.unshift(item);
-          render(products);
-          flash('success', 'Archived');
-        } else {
-          flash('success', 'Archived (no item returned)');
-          await loadList();
-        }
-      } catch (e) {
-        flash('danger', e.message || 'Archive failed');
-      } finally { setSpinner(false); }
-    }
+      exportBtn?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'products.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
 
-    // Events
-    window.addEventListener('load', () => spinner?.classList.remove('show'));
+      // Row buttons (edit / archive)
+      rowsEl?.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-act]');
+        if (!btn) return;
+        const tr = ev.target.closest('tr'); if (!tr) return;
+        const id = tr.getAttribute('data-id');
+        const item = products.find(p => String(p.id) === String(id));
+        if (!item) return;
 
-    // Submit product form: always include image (existing path) when editing
-    f.form?.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const descVal = (f.desc.value || '').trim();
-      const payload = {
-        id: (f.id.value || '').trim() || undefined,
-        name: (f.name.value || '').trim(),
-        sku: (f.sku.value || '').trim(),
-        price: Number(f.price.value || 0),
-        date_added: (f.added.value || '').trim(),
-        categories: getCategoriesFromForm(),
-        description: descVal,
-        short_description: descVal,
-        specs: (f.specs.value || '').trim(),
-        image: '',                 // will be set to upload result or existing pendingImagePath
-        image_url: null,
-        image_path: null,
-        status: (f.status?.value || 'active')
-      };
+        if (btn.dataset.act === 'edit') {
+          // Fill form fields; prefer short_description
+          f.id.value = item.id;
+          f.name.value = item.name || '';
+          f.sku.value = item.sku || '';
+          f.price.value = item.price || 0;
+          f.added.value = (item.date_added || '').slice(0, 10);
+          f.desc.value = item.short_description ?? item.description ?? '';
+          f.specs.value = item.specs || '';
 
-      // If no new file selected but we have pendingImagePath (set on edit), include it
-      if (!pendingFile && pendingImagePath) {
-        payload.image = pendingImagePath;
-      }
+          // Image: keep server path in pendingImagePath so submit sends it back if unchanged
+          pendingFile = null;
+          pendingImagePath = item.image || (item.image_path || item.image_url) || '';
+          if (pendingImagePath) {
+            f.preview.src = pendingImagePath;
+            f.preview.classList.remove('d-none');
+          } else {
+            f.preview.classList.add('d-none');
+            f.preview.src = '';
+          }
 
-      if (!payload.name || !payload.sku || !payload.categories || isNaN(payload.price)) {
-        flash('warning', 'Please fill out required fields.'); return;
-      }
-      upsertProduct(payload, !!payload.id);
-    });
-
-    f.resetBtn?.addEventListener('click', () => {
-      if (f.form) f.form.reset();
-      if (f.id) f.id.value = '';
-      setCategoriesToForm('');
-      pendingFile = null; pendingImagePath = '';
-      if (f.preview) { f.preview.classList.add('d-none'); f.preview.src = ''; }
-      if (f.status) f.status.value = 'active';
-    });
-
-    qEl?.addEventListener('input', () => render(products));
-    filterEl?.addEventListener('change', () => render(products));
-
-    exportBtn?.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'products.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    });
-
-    // Row buttons (edit / archive)
-    rowsEl?.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button[data-act]');
-      if (!btn) return;
-      const tr = ev.target.closest('tr'); if (!tr) return;
-      const id = tr.getAttribute('data-id');
-      const item = products.find(p => String(p.id) === String(id));
-      if (!item) return;
-
-      if (btn.dataset.act === 'edit') {
-        // Fill form fields; prefer short_description
-        f.id.value = item.id;
-        f.name.value = item.name || '';
-        f.sku.value = item.sku || '';
-        f.price.value = item.price || 0;
-        f.added.value = (item.date_added || '').slice(0,10);
-        f.desc.value = item.short_description ?? item.description ?? '';
-        f.specs.value = item.specs || '';
-
-        // Image: keep server path in pendingImagePath so submit sends it back if unchanged
-        pendingFile = null;
-        pendingImagePath = item.image || (item.image_path || item.image_url) || '';
-        if (pendingImagePath) {
-          f.preview.src = pendingImagePath;
-          f.preview.classList.remove('d-none');
-        } else {
-          f.preview.classList.add('d-none');
-          f.preview.src = '';
+          setCategoriesToForm(item.categories || '');
+          if (f.status) f.status.value = (item.status || 'active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        setCategoriesToForm(item.categories || '');
-        if (f.status) f.status.value = (item.status || 'active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+        if (btn.dataset.act === 'del') {
+          if (confirm('Archive this product?')) archiveProduct(id);
+        }
+      });
 
-      if (btn.dataset.act === 'del') {
-        if (confirm('Archive this product?')) archiveProduct(id);
-      }
-    });
+      // ----------------- USERS logic -----------------
+      // helpers for users
+      function usersFlash(type, msg) { if (!u.alert) return; u.alert.className = 'alert alert-' + type; u.alert.textContent = msg; u.alert.classList.remove('d-none'); setTimeout(() => u.alert.classList.add('d-none'), 2500); }
 
-    // ----------------- USERS logic -----------------
-    // helpers for users
-    function usersFlash(type, msg) { if (!u.alert) return; u.alert.className = 'alert alert-' + type; u.alert.textContent = msg; u.alert.classList.remove('d-none'); setTimeout(() => u.alert.classList.add('d-none'), 2500); }
-
-    function userRowHTML(user, i) {
-      return `<tr data-id="${user.id}">
+      function userRowHTML(user, i) {
+        return `<tr data-id="${user.id}">
         <td>${i + 1}</td>
         <td>${escapeHtml(user.full_name || '')}</td>
         <td><code>${escapeHtml(user.username || '')}</code></td>
@@ -776,138 +858,139 @@
           <button class="btn btn-sm btn-outline-danger" data-act="del"><i class="bi bi-trash"></i></button>
         </td>
       </tr>`;
-    }
-
-    function renderUsers(list) {
-      if (!u.rows) return;
-      const q = (u.q?.value || '').toLowerCase();
-      const filtered = list.filter(user => {
-        const hay = [user.full_name, user.username, user.email, user.role, user.status].map(x => (x||'').toLowerCase()).join('|');
-        return hay.includes(q);
-      });
-      if (!filtered.length) { u.rows.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No users</td></tr>`; return; }
-      u.rows.innerHTML = filtered.map((user, i) => userRowHTML(user, i)).join('');
-    }
-
-    // Load users
-    async function loadUsers() {
-      try {
-        if (apiUp) {
-          const r = await fetch(endpoints.usersList, { method:'GET', credentials:'include', cache:'no-store' });
-          const text = await r.text();
-          let j = {};
-          try { j = JSON.parse(text); } catch { j = {}; }
-          if (!r.ok || !Array.isArray(j.items)) throw new Error('List failed');
-          users = j.items;
-        } else {
-          const raw = localStorage.getItem('nexora_users');
-          users = raw ? JSON.parse(raw) : [];
-        }
-        renderUsers(users);
-      } catch (e) {
-        users = []; renderUsers(users); usersFlash('danger', 'Failed to load users.');
       }
-    }
-    function saveUsersLocal() { localStorage.setItem('nexora_users', JSON.stringify(users)); }
 
-    // upsert user
-    async function upsertUser(payload, isEdit) {
-      try {
-        if (apiUp) {
-          const url = isEdit ? endpoints.usersUpdate : endpoints.usersCreate;
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials:'include', body: JSON.stringify(payload) });
-          const j = await r.json().catch(() => ({}));
-          if (!r.ok || j.ok === false) throw new Error(j.message || 'Server error');
-          usersFlash('success', isEdit ? 'Updated' : 'Created');
-        } else {
-          if (isEdit) {
-            const idx = users.findIndex(u1 => String(u1.id) === String(payload.id));
-            if (idx >= 0) users[idx] = { ...users[idx], ...payload };
+      function renderUsers(list) {
+        if (!u.rows) return;
+        const q = (u.q?.value || '').toLowerCase();
+        const filtered = list.filter(user => {
+          const hay = [user.full_name, user.username, user.email, user.role, user.status].map(x => (x || '').toLowerCase()).join('|');
+          return hay.includes(q);
+        });
+        if (!filtered.length) { u.rows.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No users</td></tr>`; return; }
+        u.rows.innerHTML = filtered.map((user, i) => userRowHTML(user, i)).join('');
+      }
+
+      // Load users
+      async function loadUsers() {
+        try {
+          if (apiUp) {
+            const r = await fetch(endpoints.usersList, { method: 'GET', credentials: 'include', cache: 'no-store' });
+            const text = await r.text();
+            let j = {};
+            try { j = JSON.parse(text); } catch { j = {}; }
+            if (!r.ok || !Array.isArray(j.items)) throw new Error('List failed');
+            users = j.items;
           } else {
-            payload.id = Date.now();
-            users.push(payload);
+            const raw = localStorage.getItem('nexora_users');
+            users = raw ? JSON.parse(raw) : [];
           }
-          saveUsersLocal();
-          usersFlash('success', isEdit ? 'Updated (demo)' : 'Created (demo)');
+          renderUsers(users);
+        } catch (e) {
+          users = []; renderUsers(users); usersFlash('danger', 'Failed to load users.');
         }
-        await loadUsers();
-        if (u.form) u.form.reset();
-        if (u.id) u.id.value = '';
-      } catch (e) {
-        usersFlash('danger', e.message || 'Save failed');
       }
-    }
+      function saveUsersLocal() { localStorage.setItem('nexora_users', JSON.stringify(users)); }
 
-    async function deleteUser(id) {
-      try {
-        if (apiUp) {
-          const r = await fetch(endpoints.usersDelete, { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body: JSON.stringify({ id }) });
-          const j = await r.json().catch(() => ({}));
-          if (!r.ok || j.ok === false) throw new Error(j.message || 'Delete failed');
-          usersFlash('success', 'Deleted');
-        } else {
-          users = users.filter(u1 => String(u1.id) !== String(id));
-          saveUsersLocal();
-          usersFlash('success', 'Deleted (demo)');
+      // upsert user
+      async function upsertUser(payload, isEdit) {
+        try {
+          if (apiUp) {
+            const url = isEdit ? endpoints.usersUpdate : endpoints.usersCreate;
+            const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(payload) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || j.ok === false) throw new Error(j.message || 'Server error');
+            usersFlash('success', isEdit ? 'Updated' : 'Created');
+          } else {
+            if (isEdit) {
+              const idx = users.findIndex(u1 => String(u1.id) === String(payload.id));
+              if (idx >= 0) users[idx] = { ...users[idx], ...payload };
+            } else {
+              payload.id = Date.now();
+              users.push(payload);
+            }
+            saveUsersLocal();
+            usersFlash('success', isEdit ? 'Updated (demo)' : 'Created (demo)');
+          }
+          await loadUsers();
+          if (u.form) u.form.reset();
+          if (u.id) u.id.value = '';
+        } catch (e) {
+          usersFlash('danger', e.message || 'Save failed');
         }
-        await loadUsers();
-      } catch (e) {
-        usersFlash('danger', e.message || 'Delete failed');
       }
-    }
 
-    u.q?.addEventListener('input', () => renderUsers(users));
-    u.export?.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(users, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'users.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    });
-
-    u.reset?.addEventListener('click', () => { if (u.form) u.form.reset(); if (u.id) u.id.value = ''; });
-
-    u.form?.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const payload = {
-        id: (u.id.value || '').trim() || undefined,
-        full_name: (u.full.value || '').trim(),
-        username: (u.user.value || '').trim(),
-        email: (u.email.value || '').trim(),
-        role: (u.role.value || '').trim(),
-        status: (u.status.value || '').trim()
-      };
-      const pass = (u.pass.value || '').trim();
-      if (pass) payload.password = pass;
-      if (!payload.full_name || !payload.username || !payload.email || !payload.role || !payload.status) { usersFlash('warning', 'Please fill out required fields.'); return; }
-      upsertUser(payload, !!payload.id);
-    });
-
-    u.rows?.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button[data-act]');
-      if (!btn) return;
-      const tr = ev.target.closest('tr'); if (!tr) return;
-      const id = tr.getAttribute('data-id');
-      const item = users.find(x => String(x.id) === String(id));
-      if (!item) return;
-      if (btn.dataset.act === 'edit') {
-        u.id.value = item.id;
-        u.full.value = item.full_name || '';
-        u.user.value = item.username || '';
-        u.email.value = item.email || '';
-        u.role.value = item.role || '';
-        u.status.value = item.status || 'active';
-        u.pass.value = '';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      async function deleteUser(id) {
+        try {
+          if (apiUp) {
+            const r = await fetch(endpoints.usersDelete, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ id }) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || j.ok === false) throw new Error(j.message || 'Delete failed');
+            usersFlash('success', 'Deleted');
+          } else {
+            users = users.filter(u1 => String(u1.id) !== String(id));
+            saveUsersLocal();
+            usersFlash('success', 'Deleted (demo)');
+          }
+          await loadUsers();
+        } catch (e) {
+          usersFlash('danger', e.message || 'Delete failed');
+        }
       }
-      if (btn.dataset.act === 'del') {
-        if (confirm('Delete this user?')) deleteUser(id);
-      }
-    });
 
-    // init
-    (async function init() {
-      await checkApi();
-      await Promise.all([ loadList(), loadUsers() ]);
+      u.q?.addEventListener('input', () => renderUsers(users));
+      u.export?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(users, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'users.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      u.reset?.addEventListener('click', () => { if (u.form) u.form.reset(); if (u.id) u.id.value = ''; });
+
+      u.form?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const payload = {
+          id: (u.id.value || '').trim() || undefined,
+          full_name: (u.full.value || '').trim(),
+          username: (u.user.value || '').trim(),
+          email: (u.email.value || '').trim(),
+          role: (u.role.value || '').trim(),
+          status: (u.status.value || '').trim()
+        };
+        const pass = (u.pass.value || '').trim();
+        if (pass) payload.password = pass;
+        if (!payload.full_name || !payload.username || !payload.email || !payload.role || !payload.status) { usersFlash('warning', 'Please fill out required fields.'); return; }
+        upsertUser(payload, !!payload.id);
+      });
+
+      u.rows?.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-act]');
+        if (!btn) return;
+        const tr = ev.target.closest('tr'); if (!tr) return;
+        const id = tr.getAttribute('data-id');
+        const item = users.find(x => String(x.id) === String(id));
+        if (!item) return;
+        if (btn.dataset.act === 'edit') {
+          u.id.value = item.id;
+          u.full.value = item.full_name || '';
+          u.user.value = item.username || '';
+          u.email.value = item.email || '';
+          u.role.value = item.role || '';
+          u.status.value = item.status || 'active';
+          u.pass.value = '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        if (btn.dataset.act === 'del') {
+          if (confirm('Delete this user?')) deleteUser(id);
+        }
+      });
+
+      // init
+      (async function init() {
+        await checkApi();
+        await Promise.all([loadList(), loadUsers()]);
+      })();
     })();
-  })();
   </script>
 </body>
+
 </html>
